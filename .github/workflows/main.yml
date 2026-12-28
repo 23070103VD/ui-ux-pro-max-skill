@@ -1,0 +1,20 @@
+name: Sync Fork
+on:
+  schedule:
+    - cron: '0 0 * * *' # Tự động chạy lúc 0h UTC mỗi ngày
+  workflow_dispatch:     # Cho phép bấm chạy thủ công bất cứ lúc nào
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync upstream changes
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          upstream_sync_repo: TEN_CHU_REPO_GOC/TEN_REPO
+          upstream_sync_branch: main # Đổi thành master nếu repo gốc dùng nhánh master
+          target_sync_branch: main
+          github_token: ${{ secrets.GITHUB_TOKEN }}
